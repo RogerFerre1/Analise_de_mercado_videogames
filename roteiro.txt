@@ -121,3 +121,23 @@ Organize o relatório assim:
 4. **Conclusão:** resumo de insights e recomendações.
 
 ---
+
+Objetivo da seção
+
+Uma frase ou duas explicando o que você quer mostrar ou descobrir.
+
+Resumo dos dados que serão usados
+
+Ex: “Aqui serão analisadas as notas de críticos e usuários, excluindo jogos não avaliados.”
+
+Insights ou observações importantes
+
+Pode colocar após cada gráfico ou no final da seção.
+
+Ex: “Percebe-se que jogos com nota crítica alta nem sempre possuem alta nota de usuários.”
+
+Consistência visual e textual
+
+Use sempre a mesma formatação (### para títulos, > para resumos).
+
+Isso deixa o relatório limpo e fácil de seguir.
