@@ -43,7 +43,7 @@ class PDF(FPDF):
 
     def adicionar_sumario(self, titulo, nivel=1):
         tab = "     " * (nivel - 1)
-        self.cell(0, 10, f"{tab}{titulo}", ln=True)
+        self.cell(0, 8, f"{tab}{titulo}", ln=True)
 
 pdf = PDF()
 
@@ -60,6 +60,35 @@ pdf.linha_centralizada('Autor: Roger Ferreira de Souza')
 
 # Pág 2
 pdf.add_page()
+
+pdf.adicionar_sumario('1. Introdução', nivel=1)
+pdf.adicionar_sumario('2. Análise dos dados', nivel=1)
+pdf.adicionar_sumario('PARTE 1 - Panorama Geral', nivel=2)
+pdf.adicionar_sumario('1.1 Plataformas Mais Vendidas Globalmente', nivel=3)
+pdf.adicionar_sumario('1.2 Vendas por Plataforma: Análise Regional', nivel=3)
+pdf.adicionar_sumario('1.3 Distribuição Global de Vendas por Região', nivel=3)
+pdf.adicionar_sumario('PARTE 2 - Análise de Preferências do Público', nivel=2)
+pdf.adicionar_sumario('2.1 - Gêneros mais vendidos', nivel=3)
+pdf.adicionar_sumario('2.1.1 - Globalmente', nivel=4)
+pdf.adicionar_sumario('2.1.1.1 - Gráfico de pizza', nivel=5)
+pdf.adicionar_sumario('2.1.1.2 - Gráfico de barras', nivel=5)
+pdf.adicionar_sumario('2.1.2 - América do Norte(NA)', nivel=4)
+pdf.adicionar_sumario('2.1.3 - Europa(EU)', nivel=4)
+pdf.adicionar_sumario('2.1.4 - Japão(JP)', nivel=4)
+pdf.adicionar_sumario('2.1.5 - Outros', nivel=4)
+pdf.adicionar_sumario('2.2 - Gêneros de Jogos: Evolução ao Longo dos Anos', nivel=3)
+pdf.adicionar_sumario('2.3 - Análise das Vendas por Classificação Etária', nivel=3)
+pdf.adicionar_sumario('PARTE 3 - Avaliação de Qualidade', nivel=2)
+pdf.adicionar_sumario('3.1 - Gêneros mais bem avaliados', nivel=3)
+pdf.adicionar_sumario('3.1.1 - Mais bem avaliados pela crítica', nivel=4)
+pdf.adicionar_sumario('3.1.2 - Mais bem avaliados pelos usuários', nivel=4)
+pdf.adicionar_sumario('3.2 -  Evolução das notas ao longo do tempo', nivel=3)
+pdf.adicionar_sumario('PARTE 4 - Mercado e Desempenho das Empresas', nivel=2)
+pdf.adicionar_sumario('4.1 - Publishers que alcançaram as maiores notas', nivel=3)
+pdf.adicionar_sumario('4.2 - Editoras com mais lançamentos ao longo dos anos', nivel=3)
+pdf.adicionar_sumario('4.3 - Desenvolvedoras com as melhores notas', nivel=3)
+pdf.adicionar_sumario('4.4 - Correlação entre vendas e nota da crítica', nivel=3)
+pdf.adicionar_sumario('3. Conclusão', nivel=1)
 
 # Pág 3
 pdf.add_page()
@@ -290,9 +319,13 @@ pdf.paragrafo('Observa-se que a maioria dos jogos bem avaliados (acima de 80 pon
 pdf.paragrafo('Casos extremos podem ser notados, como jogos que venderam mais de 60 milhões de unidades mesmo sem estarem entre os mais bem avaliados, indicando a presença de fatores como:\n * Marketing massivo\n * Reconhecimento de marca/franquia\n * Apelo popular (fãs, multiplayer, streamers, etc.)\n * Lançamentos multiplataforma\n * Jogos casuais ou licenciados com grande público (ex: jogos infantis, esportes)')
 pdf.paragrafo('Já títulos altamente elogiados, como produções autorais ou de nicho, podem alcançar destaque crítico sem necessariamente refletir isso em vendas, principalmente se forem lançamentos independentes ou exclusivos de plataformas com base instalada menor.')
 pdf.image('graficos/4.4-Grafico_vendas_crit.png', 10, 180, 200, 110)
-pdf.output('relatorio/teste.pdf')
 
 # Pág 28
 pdf.add_page()
 
 pdf.titulo_base('3. Conclusão')
+pdf.paragrafo('A análise do mercado de games entre 1980 e 2020 revelou um setor em constante evolução, fortemente influenciado por avanços tecnológicos, transformações nos hábitos de consumo e pela diversificação das plataformas. Observou-se que gêneros como Ação, Esportes e Tiro (Shooter) dominaram as vendas globais, especialmente nas regiões da América do Norte e Europa, evidenciando a preferência do público por experiências dinâmicas e competitivas.')
+pdf.paragrafo('As desenvolvedoras e publishers mais bem-sucedidas demonstraram consistência na entrega de títulos de alto desempenho comercial, reforçando a importância de estratégias sólidas de marketing, inovação e fidelização de marca. Além disso, a análise indicou correlações relevantes entre data de lançamento, gênero e sucesso de vendas, mostrando que determinados estilos de jogo tendem a atingir picos de popularidade em períodos específicos.')
+pdf.paragrafo('Por fim, este estudo destaca como a compreensão dos padrões e tendências do mercado pode oferecer insights estratégicos tanto para empresas do setor quanto para investidores e desenvolvedores independentes. Em um cenário cada vez mais competitivo, a capacidade de interpretar dados e antecipar movimentos do público torna-se um diferencial essencial para a sustentabilidade e o crescimento na indústria dos games.')
+
+pdf.output('relatorio/relatorio.pdf')
